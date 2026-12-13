@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cybersecurity Essentials Quiz</title>
+<style>
+:root{
+  --bg:#fff7fa; --card:#ffffff; --pink:#f4a6c0; --pink-d:#e57ba1; --pink-l:#fde4ec; --pink-xl:#fff0f5;
+  --text:#4a3340; --muted:#9b8290; --border:#f6d3df;
+  --ok:#3f9e6f; --ok-bg:#e6f6ee; --bad:#d9576f; --bad-bg:#fdeaee;
+  --shadow:0 8px 30px rgba(229,123,161,.15);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:linear-gradient(160deg,#fff7fa 0%,#ffeef4 100%);color:var(--text);min-height:100vh;padding:20px 14px 50px}
+.wrap{max-width:780px;margin:0 auto}
+header{text-align:center;margin-bottom:18px}
+h1{margin:0;font-size:1.55rem;color:var(--pink-d);letter-spacing:.3px}
+.sub{color:var(--muted);font-size:.9rem;margin-top:4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow);padding:22px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:.88rem;color:var(--muted)}
+.pill{background:var(--pink-l);color:var(--pink-d);padding:4px 12px;border-radius:999px;font-weight:600}
+.bar{height:8px;background:var(--pink-l);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--pink),var(--pink-d));width:0;transition:width .35s}
+.qnum{font-size:.8rem;color:var(--pink-d);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.qtext{font-size:1.08rem;line-height:1.55;margin:6px 0 4px;font-weight:600}
+.hint{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--pink-xl);border:1.5px solid var(--border);border-radius:14px;padding:13px 15px;margin:9px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--pink);background:#fff;transform:translateY(-1px)}
+.opt .mark{flex:0 0 22px;height:22px;border:2px solid var(--pink);border-radius:50%;margin-top:1px;display:grid;place-items:center;font-size:.8rem;color:#fff;background:#fff}
+.opt.multi .mark{border-radius:6px}
+.opt.sel{border-color:var(--pink-d);background:#fff}
+.opt.sel .mark{background:var(--pink-d);border-color:var(--pink-d)}
+.opt.sel .mark::after{content:"✓"}
+.opt.correct{border-color:var(--ok);background:var(--ok-bg)}
+.opt.correct .mark{background:var(--ok);border-color:var(--ok)}
+.opt.correct .mark::after{content:"✓"}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .mark{background:var(--bad);border-color:var(--bad)}
+.opt.wrong .mark::after{content:"✕"}
+.opt.missed{border-style:dashed}
+.opt:disabled{cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;font-size:.93rem;line-height:1.55;display:none}
+.fb.show{display:block;animation:pop .25s}
+.fb.ok{background:var(--ok-bg);color:#27664a;border:1px solid #bfe5d0}
+.fb.no{background:var(--bad-bg);color:#9c3347;border:1px solid #f3c3cd}
+.fb b{display:block;margin-bottom:4px}
+.fb .ex{margin-top:8px;color:var(--text);opacity:.85;font-size:.87rem}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+button.btn{font:inherit;font-weight:600;border:none;border-radius:12px;padding:11px 20px;cursor:pointer;transition:.15s}
+.btn.primary{background:linear-gradient(135deg,var(--pink),var(--pink-d));color:#fff;box-shadow:0 4px 14px rgba(229,123,161,.35)}
+.btn.primary:hover{filter:brightness(1.05)}
+.btn.ghost{background:var(--pink-l);color:var(--pink-d)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:7px;margin-top:18px}
+.nav button{border:1.5px solid var(--border);background:#fff;color:var(--muted);border-radius:10px;padding:7px 0;font:inherit;font-size:.82rem;cursor:pointer}
+.nav button.cur{border-color:var(--pink-d);color:var(--pink-d);font-weight:700}
+.nav button.ok{background:var(--ok-bg);border-color:#bfe5d0;color:var(--ok)}
+.nav button.no{background:var(--bad-bg);border-color:#f3c3cd;color:var(--bad)}
+.result{text-align:center;padding:10px 0}
+.score{font-size:3.2rem;font-weight:800;color:var(--pink-d);margin:6px 0}
+.grade{font-size:1rem;color:var(--muted);margin-bottom:18px}
+.stats{display:flex;justify-content:center;gap:14px;margin:14px 0 22px;flex-wrap:wrap}
+.stat{background:var(--pink-xl);border:1px solid var(--border);border-radius:14px;padding:10px 20px}
+.stat b{display:block;font-size:1.3rem}
+.stat.g b{color:var(--ok)} .stat.r b{color:var(--bad)}
+.tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.settings{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-bottom:14px;font-size:.85rem;color:var(--muted)}
+.settings label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.settings input{accent-color:var(--pink-d)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🌸 Cybersecurity Essentials Quiz</h1>
+    <div class="sub">50 soal latihan • jawaban dicek langsung • kunci ditampilkan kalau salah</div>
+  </header>
+
+  <div class="settings">
+    <label><input type="checkbox" id="shQ"> Acak urutan soal</label>
+    <label><input type="checkbox" id="shO"> Acak urutan pilihan</label>
+    <button class="btn ghost" id="restart" style="padding:5px 14px;font-size:.82rem">↻ Mulai ulang</button>
+  </div>
+
+  <div class="card" id="quiz">
+    <div class="topbar">
+      <span class="pill" id="cnt">1 / 50</span>
+      <span>Benar: <b id="okc" style="color:var(--ok)">0</b> &nbsp; Salah: <b id="nokc" style="color:var(--bad)">0</b></span>
+    </div>
+    <div class="bar"><div id="prog"></div></div>
+    <div id="body"></div>
+    <div class="actions">
+      <button class="btn ghost" id="prev">← Sebelumnya</button>
+      <button class="btn primary" id="check">Periksa Jawaban</button>
+      <button class="btn primary" id="next">Berikutnya →</button>
+    </div>
+    <div class="nav" id="nav"></div>
+  </div>
+
+  <div class="card hide" id="resultCard"></div>
+</div>
+
+<script>
+const Q=[
+{q:"Which of the following statements describes a distributed denial of service (DDoS) attack?",o:["An attacker sends an enormous quantity of data that a server cannot handle, using a botnet","An attacker builds a botnet comprised of zombie devices","A computer accepts data packets based on the MAC address of another computer","An attacker views network traffic to gain access to authentication credentials"],a:[0],e:"Attacker membangun botnet dari host terinfeksi (zombie), lalu memerintahkannya membanjiri target dengan data yang tidak sanggup ditangani server."},
+{q:"Which of the following is a nontechnical method often used by cybercriminals to gather sensitive information about an organization?",o:["Pharming","Man-in-the-middle","Ransomware","Social engineering"],a:[3],e:"Social engineering memanipulasi manusia, bukan menyerang sistem secara teknis."},
+{q:"What do you call an impersonation attack that takes advantage of a trusted relationship between two systems?",o:["Spamming","Man-in-the-middle","Spoofing","Sniffing"],a:[2],e:"Spoofing: penyerang menyamar memakai alamat valid (MAC/IP) sehingga melewati autentikasi."},
+{q:"A penetration test carried out by an organization identified a backdoor on the network. What action should the organization take to find out if their systems have been compromised?",o:["Scan the systems for viruses","Look for unauthorized accounts","Look for policy changes in Event Viewer","Look for usernames that do not have passwords"],a:[1],e:"Backdoor sering dipakai untuk membuat akun tidak sah, jadi cek akun baru yang mencurigakan."},
+{q:"Several @Apollo employees have reported that the network access is slow. After investigation, the network administrator has learned that one employee downloaded a third-party scanning program for the printer. What type of malware might have been introduced that is causing slow performance of the network?",o:["Spam","Phishing","Worm","Virus"],a:[2],e:"Worm mereplikasi sendiri lewat kerentanan jaringan dan biasanya memperlambat jaringan; virus butuh program inang."},
+{q:"Which of the following is a feature of a cryptographic hash function?",o:["The output has a variable length","Hashing requires a public and private key","The hash input can be calculated given the output value","The hash function has a one-way mathematical function"],a:[3],e:"Hash: input sembarang panjang, output panjang tetap, satu arah (tidak bisa dibalik), kolisi hampir mustahil."},
+{q:"Before data is sent out for analysis, what technique can be used to replace sensitive data in non-production environments to protect the underlying information?",o:["Steganalysis","Data masking substitution","Software obfuscation","Steganography"],a:[1],e:"Data masking mengganti data sensitif dengan data pengganti di lingkungan non-produksi."},
+{q:"Which of the following processes are examples of logical access controls?",o:["Biometrics to validate physical characteristics","Firewalls to monitor traffic","Swipe cards to allow access to a restricted area","Guards to monitor security screens","Fences to protect the perimeter of a building","Intrusion detection system to watch for suspicious network activity"],a:[0,1,5],multi:3,e:"Logical access control: enkripsi, smart card, password, biometrics, ACL, protokol, firewall, IDS. Guard, pagar, dan swipe card area fisik termasuk kontrol fisik."},
+{q:"Which of the following technologies can be implemented as part of an authentication system to verify the identity of employees?",o:["A fingerprint","A SHA-1 hash","A smart card reader","A mantrap"],a:[0,2],multi:2,e:"Identitas bisa diverifikasi lewat username, PIN, smart card, atau biometrik seperti sidik jari."},
+{q:"Two @Apollo employees use the same password to log in to the network, which means that both people have the exact same hash for their passwords. What could be implemented to prevent this?",o:["RSA","Peppering","Pseudo-random generator","Salting"],a:[3],e:"Password disimpan sebagai hash + salt, sehingga password sama menghasilkan hash berbeda."},
+{q:"What term is used to describe the science of making and breaking secret codes?",o:["Spoofing","Cryptography","Jamming","Factorization","Impersonation"],a:[1],e:"Cryptology/cryptography adalah ilmu membuat dan memecahkan kode rahasia."},
+{q:"You are using a public key encryption to exchange a message with one of your colleagues. Which key should you use to encrypt your message?",o:["Your colleague's public key","Your public key","Your colleague's private key","Your private key"],a:[0],e:"Enkripsi pakai public key penerima; hanya private key penerima yang bisa membukanya."},
+{q:"Which of the following are states of data?",o:["Data in transit","Data in process","Data in storage","Decrypted data","Purged data","Encrypted data"],a:[0,1,2],multi:3,e:"Tiga state data: in transit, in process, dan at rest / in storage."},
+{q:"Passwords, passphrases and PINs are examples of which of the following security terms?",o:["Authentication","Authorization","Access","Identification"],a:[0],e:"Password, passphrase, dan PIN adalah metode autentikasi."},
+{q:"Which of the following hashing technologies requires the exchange of keys?",o:["MD5","AES","Salting","HMAC"],a:[3],e:"Perbedaan HMAC dengan hash biasa adalah penggunaan kunci rahasia."},
+{q:"What type of cipher encrypts plaintext one byte or one bit at a time?",o:["Block","Elliptical","Enigma","Stream","Hash"],a:[3],e:"Stream cipher mengenkripsi per byte/bit dan bisa lebih cepat dari block cipher."},
+{q:"You have a large amount of data that needs to be kept confidential. What algorithm would best meet your requirement?",o:["Diffie-Hellman","RSA","ECC","3DES"],a:[3],e:"Data besar lebih efisien dienkripsi dengan algoritma simetris seperti 3DES (asimetris lambat)."},
+{q:"Which 128-bit block cipher encryption algorithm does the U.S. government use to protect classified information?",o:["Skipjack","AES","Vigenere","Caesar","3DES"],a:[1],e:"AES adalah block cipher 128-bit yang dipakai pemerintah AS untuk informasi rahasia."},
+{q:"You have been asking to implement a data integrity program to protect data files that need to be electronically downloaded by @Apollo employees. You decide to use the strongest hashing algorithm available. Which hash algorithm would you choose?",o:["AES","SHA-256","MD5","SHA-1"],a:[1],e:"AES bukan hash. Di antara MD5, SHA-1, SHA-256, yang terkuat adalah SHA-256."},
+{q:"What type of access control do smart cards and biometrics provide?",o:["Technological","Administrative","Logical","Physical"],a:[2],e:"Smart card dan biometrik termasuk logical access control."},
+{q:"What name is given to the method that tries all possible password combinations until a match is found?",o:["Cryptographic","Brute force","Birthday","Dictionary","Cloud","Rainbow tables"],a:[1],e:"Brute force mencoba semua kombinasi; diberi waktu cukup, pasti berhasil."},
+{q:"Which wireless standard made AES and CCM mandatory?",o:["WPA","WEP2","WPA2","WEP"],a:[2],e:"WPA2 mewajibkan AES dan CCM (CCMP)."},
+{q:"Which of the following protocols would you use to provide security for employees that access an organization's systems remotely from home?",o:["WPA","SCP","Telnet","SSH"],a:[3],e:"SSH menyediakan kanal aman untuk akses jarak jauh; Telnet tidak terenkripsi."},
+{q:"Mutual authentication can prevent which type of attack?",o:["Wireless IP spoofing","Wireless sniffing","Man-in-the-middle","Wireless poisoning"],a:[2],e:"Autentikasi dua arah membuat penyerang di tengah sulit menyamar."},
+{q:"Apollo permits employees to work from home. Which technology should be implemented to ensure data confidentiality as it is transmitted?",o:["SHS","RAID","VLANs","VPN"],a:[3],e:"VPN mengenkripsi data selama transit lewat jaringan publik."},
+{q:"Which of the following protocols use the Advanced Encryption Standard (AES)?",o:["WEP","WPA","EAP","TKIP","WPA2"],a:[1,4],multi:2,e:"Kunci jawaban umum: WPA dan WPA2. Catatan: WPA lazimnya memakai TKIP, tetapi kunci soal ini memasukkannya. WEP memakai RC4, EAP hanya framework autentikasi."},
+{q:"What does the term BYOD mean?",o:["Bring your own decision","Buy your own device","Bring your own device","Baseline your own disaster"],a:[2],e:"BYOD = Bring Your Own Device."},
+{q:"What solution should be used to enforce the security policy that a computing device must be updated with the latest antimalware software before it can connect to an organization's network?",o:["NAC","VPN","SAN","NAS"],a:[0],e:"NAC (Network Access Control) memeriksa kepatuhan perangkat sebelum boleh terhubung."},
+{q:"You have been asked to work with fellow @Apollo employees to improve data integrity during initial data entry and data modification operations. Several staff members ask you why the new data entry screens limit the types and size of data that can be entered into specific fields. You explain that this is a data integrity control. What does this mean?",o:["A limitation rule which has been implemented to prevent unauthorized staff from entering sensitive data","Data encryption operations that prevent any unauthorized users from accessing sensitive data","Data entry controls which only allow entry staff to view current data","A validation rule which has been implemented to ensure completeness, accuracy and consistency of data"],a:[3],e:"Integritas data berkaitan dengan validasi: kelengkapan, akurasi, dan konsistensi."},
+{q:"As part of the cybersecurity team at @Apollo, you want to verify the identity of each client looking to log on to our website to pay the money they owe. Which technology would you implement to authenticate and verify such electronic transactions?",o:["Symmetric encryption","Asymmetric encryption","Digital certificates","Data hashing"],a:[2],e:"Digital certificate melindungi pihak-pihak dalam komunikasi aman dan memverifikasi identitas."},
+{q:"What Windows utility should be used to configure password rules and account lockout policies on a system that is not part of a domain?",o:["The Computer Management tool","The Event Viewer Security log","The Local Security Policy tool","The Active Directory Security tool"],a:[2],e:"Untuk komputer non-domain, gunakan Local Security Policy."},
+{q:"What technology should you implement to ensure that an individual cannot later claim that he or she did not sign a given document?",o:["Digital certificate","Digital signature","HMAC","Asymmetric encryption"],a:[1],e:"Digital signature memberi authenticity, integrity, dan nonrepudiation."},
+{q:"The X.509 standard defines which of the following security technologies?",o:["Security tokens","Digital certificates","Biometrics","Strong passwords"],a:[1],e:"X.509 adalah standar untuk digital certificate."},
+{q:"Being able to maintain availability during disruptive events describes which of the principles of high availability?",o:["Single point of failure","Uninterruptible services","Fault tolerance","System resiliency"],a:[3],e:"System resiliency = kemampuan menjaga ketersediaan saat terjadi gangguan."},
+{q:"What protection does a one meter high fence provide?",o:["The fence deters determined intruders","The fence offers limited delay to determined intruders","The fence deters casual trespassers only","The fence prevents casual trespassers"],a:[2],e:"Pagar 1 meter hanya menangkal pelanggar iseng (casual trespassers)."},
+{q:"When comparing biometric systems, what is the crossover error rate?",o:["The point at which the rate of acceptability and the rate of false negatives converge","The point at which the rate of false positives and the acceptability rate are the same","Where the rate of rejection and the rate of false negatives meet","The point at which the rate of false negatives and the rate of false positives are the same"],a:[3],e:"CER adalah titik di mana false negative rate dan false positive rate sama."},
+{q:"Your organization has recently adopted a five nines program for two critical database servers. What type of controls will this involve?",o:["Limiting access to the data on the systems","Stronger encryption systems","Remote access to thousands of external users","Improving reliability and uptime of the servers"],a:[3],e:"Five nines (99,999%) berkaitan dengan keandalan dan uptime."},
+{q:"Which of the following is considered a natural disaster?",o:["An earthquake","A power failure","Water damage resulting from sprinkler failure","A labor strike"],a:[0],e:"Gempa bumi adalah bencana alam; yang lain bukan."},
+{q:"Keeping data backups offsite is an example of which type of disaster recovery control?",o:["Corrective","Preventive","Detective","Management"],a:[1],e:"Backup offsite adalah kontrol preventif dalam disaster recovery."},
+{q:"Which of the following is a critical step when carrying out a business impact analysis (BIA)?",o:["Determining if a warm or hot site will be used","Creating a vendor contact list","Identifying acceptable recovery times","Documenting application vulnerabilities"],a:[2],e:"BIA menentukan waktu pemulihan yang dapat diterima (RTO/MTD)."},
+{q:"What is an example of a business continuity plan?",o:["Identifying critical business processes, resources and relationships between systems by focusing on the consequences of an interruption to critical business functions","Getting critical systems to another location while the repair of the original facility is underway","Ensuring critical systems are online during a disaster","Identifying and analyzing potential events that may negatively impact an organization's assets"],a:[1],e:"BCP lebih luas dari DRP, termasuk memindahkan sistem kritis ke lokasi lain selama perbaikan."},
+{q:"What values are required to calculate annual loss expectancy?",o:["Single loss expectancy","Asset value","Frequency factor","Annualized rate of occurrence","Exposure factor"],a:[0,3],multi:2,e:"ALE = SLE × ARO."},
+{q:"@Apollo wants to adopt a labeling system based on the value, sensitivity and criticality of the information it handles. What element of risk management would you recommend?",o:["Asset availability","Asset standardization","Asset classification","Asset identification"],a:[2],e:"Pelabelan berdasarkan nilai, sensitivitas, dan kekritisan = asset classification."},
+{q:"An organization has installed antimalware. What type of security control is this?",o:["Detective control","Deterrent control","Compensative control","Recovery control"],a:[0],e:"Antimalware mendeteksi aktivitas/program berbahaya, jadi detective control."},
+{q:"In which of the following situations would a detective control be warranted?",o:["When an organization needs to repair damage","When an organization cannot use a guard dog and must therefore consider alternative control options","To restore an organization's system to a normal state after experiencing a breach","When an organization needs to identify prohibited activity"],a:[3],e:"Detective control dipakai untuk mengidentifikasi aktivitas terlarang."},
+{q:"An organization only installs applications that meet its guidelines, and administrators increase security by eliminating all other applications. What is this called?",o:["Asset availability","Asset identification","Asset classification","Asset standardization"],a:[3],e:"Asset standardization: hanya produk hardware/software tertentu yang digunakan dan didukung."},
+{q:"What risk mitigation strategy includes outsourcing services and purchasing insurance?",o:["Risk transfer","Risk reduction","Risk acceptance","Risk avoidance"],a:[0],e:"Outsourcing dan asuransi memindahkan risiko ke pihak lain = risk transfer."},
+{q:"Which framework would you recommend for establishing a comprehensive information security management system in an organization?",o:["ISO/IEC 27000","ISO OSI model","NIST/NICE Framework","CIA Triad"],a:[0],e:"ISO/IEC 27000 adalah kerangka untuk membangun ISMS."},
+{q:"An organization does not have a blueprint for its cybersecurity program. What type of policies does it need to develop?",o:["Acceptable use policies","Issue-specific policies","System-specific policies","A master cybersecurity policy"],a:[3],e:"Master cybersecurity policy adalah cetak biru/rencana strategis program keamanan."},
+{q:"What national resource was developed as a result of a U.S. Executive Order following a ten-month collaborative study involving over 3,000 security professionals?",o:["NIST Framework","ISO OSI model","The National Vulnerability Database","ISO/IEC 27000"],a:[0],e:"NIST Cybersecurity Framework lahir dari Executive Order AS dan studi kolaboratif 10 bulan."}
+];
+
+const $=s=>document.querySelector(s);
+let deck=[],idx=0,st=[];
+const LET="ABCDEFGH";
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(subset){
+  let src=subset||Q.map((_,i)=>i);
+  if($("#shQ").checked)src=shuffle(src);
+  deck=src.map(i=>{
+    const q=Q[i];
+    let opts=q.o.map((t,k)=>({t,c:q.a.includes(k)}));
+    if($("#shO").checked)opts=shuffle(opts);
+    return{q:q.q,opts,multi:!!q.multi,n:q.multi||1,e:q.e};
+  });
+  st=deck.map(()=>({sel:[],done:false,ok:false}));
+  idx=0;
+  $("#quiz").classList.remove("hide");$("#resultCard").classList.add("hide");
+  render();
+}
+
+function render(){
+  const d=deck[idx],s=st[idx];
+  $("#cnt").textContent=`${idx+1} / ${deck.length}`;
+  const answered=st.filter(x=>x.done).length;
+  $("#prog").style.width=(answered/deck.length*100)+"%";
+  $("#okc").textContent=st.filter(x=>x.done&&x.ok).length;
+  $("#nokc").textContent=st.filter(x=>x.done&&!x.ok).length;
+
+  let h=`<div class="qnum">Soal ${idx+1}</div><div class="qtext">${esc(d.q)}</div>`;
+  h+=d.multi?`<div class="hint">Pilih ${d.n} jawaban yang benar.</div>`:`<div class="hint">Pilih satu jawaban.</div>`;
+  d.opts.forEach((o,i)=>{
+    let cls="opt"+(d.multi?" multi":"");
+    if(s.done){
+      const picked=s.sel.includes(i);
+      if(o.c)cls+=" correct"+(picked?"":" missed");
+      else if(picked)cls+=" wrong";
+    }else if(s.sel.includes(i))cls+=" sel";
+    h+=`<button class="${cls}" data-i="${i}" ${s.done?"disabled":""}><span class="mark"></span><span><b>${LET[i]}.</b> ${esc(o.t)}</span></button>`;
+  });
+  const correctTxt=d.opts.map((o,i)=>o.c?`<b style="display:inline">${LET[i]}. ${esc(o.t)}</b>`:null).filter(Boolean).join("<br>");
+  h+=`<div class="fb ${s.done?(s.ok?"ok show":"no show"):""}" id="fb">`;
+  if(s.done){
+    h+=s.ok?`<b>✅ Benar!</b>`:`<b>❌ Salah.</b>Jawaban yang benar:<br>${correctTxt}`;
+    h+=`<div class="ex">💡 ${esc(d.e)}</div>`;
+  }
+  h+=`</div>`;
+  $("#body").innerHTML=h;
+
+  $("#check").classList.toggle("hide",!d.multi||s.done);
+  $("#check").disabled=s.sel.length!==d.n;
+  $("#next").textContent=(idx===deck.length-1)?"Selesai 🎀":"Berikutnya →";
+  $("#next").classList.toggle("hide",!s.done&&idx!==deck.length-1?false:false);
+  $("#prev").disabled=idx===0;
+
+  $("#nav").innerHTML=deck.map((_,i)=>{
+    const x=st[i];let c=i===idx?"cur ":"";
+    if(x.done)c+=x.ok?"ok":"no";
+    return `<button class="${c}" data-n="${i}">${i+1}</button>`;
+  }).join("");
+}
+
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+
+function grade(){
+  const d=deck[idx],s=st[idx];
+  const correctSet=d.opts.map((o,i)=>o.c?i:-1).filter(i=>i>=0);
+  s.ok=correctSet.length===s.sel.length&&correctSet.every(i=>s.sel.includes(i));
+  s.done=true;
+  render();
+}
+
+$("#body").addEventListener("click",e=>{
+  const b=e.target.closest(".opt");if(!b)return;
+  const i=+b.dataset.i,d=deck[idx],s=st[idx];
+  if(s.done)return;
+  if(d.multi){
+    const p=s.sel.indexOf(i);
+    if(p>=0)s.sel.splice(p,1);else if(s.sel.length<d.n)s.sel.push(i);
+    render();
+  }else{
+    s.sel=[i];grade();
+  }
+});
+$("#check").onclick=grade;
+$("#prev").onclick=()=>{if(idx>0){idx--;render()}};
+$("#next").onclick=()=>{
+  if(idx<deck.length-1){idx++;render()}
+  else showResult();
+};
+$("#nav").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  idx=+b.dataset.n;render();
+});
+$("#restart").onclick=()=>start();
+
+function showResult(){
+  const total=deck.length,ok=st.filter(x=>x.ok).length;
+  const bad=st.filter(x=>x.done&&!x.ok).length,skip=total-ok-bad;
+  const pct=Math.round(ok/total*100);
+  let msg=pct>=90?"Luar biasa! Siap untuk ujian 🎉":pct>=75?"Bagus! Sedikit lagi sempurna 🌷":pct>=60?"Lumayan, ulangi bagian yang salah ya 💪":"Ayo belajar lagi, kamu pasti bisa 🌸";
+  const wrongIdx=st.map((x,i)=>x.ok?-1:i).filter(i=>i>=0);
+  $("#quiz").classList.add("hide");
+  const rc=$("#resultCard");rc.classList.remove("hide");
+  rc.innerHTML=`<div class="result">
+    <div style="font-size:2.4rem">🌸</div>
+    <div class="score">${pct}%</div>
+    <div class="grade">${msg}</div>
+    <div class="stats">
+      <div class="stat g"><b>${ok}</b>Benar</div>
+      <div class="stat r"><b>${bad}</b>Salah</div>
+      <div class="stat"><b>${skip}</b>Belum dijawab</div>
+    </div>
+    <div class="tools">
+      ${wrongIdx.length?`<button class="btn primary" id="rw">Ulangi yang salah / belum (${wrongIdx.length})</button>`:""}
+      <button class="btn ghost" id="rv">Lihat pembahasan</button>
+      <button class="btn primary" id="ra">↻ Ulangi semua</button>
+    </div></div>`;
+  $("#ra").onclick=()=>start();
+  $("#rv").onclick=()=>{$("#resultCard").classList.add("hide");$("#quiz").classList.remove("hide");idx=0;render()};
+  if($("#rw"))$("#rw").onclick=()=>{
+    const orig=wrongIdx.map(i=>Q.findIndex(q=>q.q===deck[i].q));
+    start(orig);
+  };
+}
+
+start();
+</script>
+</body>
+</html>
